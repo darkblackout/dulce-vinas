@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Dulce Viñas | Adega & Vinhos Argentinos Selecionados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-soft: #faf8f5;
+      --bg-card: #ffffff;
+      --wood-primary: #6b4423;
+      --wood-dark: #4a2e16;
+      --wood-light: #a67c52;
+      --wood-tint: #f3ece4;
+      --wood-border: #e3d6c6;
+      --text-main: #241911;
+      --text-muted: #6e5c4f;
+      --shadow-soft: 0 8px 24px rgba(74, 46, 22, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(107, 68, 35, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--wood-border);
+    }
+
+    .header-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--wood-primary), var(--wood-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--wood-primary);
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-admin {
+      background: var(--bg-soft);
+      border: 1px solid var(--wood-border);
+      color: var(--wood-dark);
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-bag {
+      background: var(--wood-primary);
+      border: none;
+      color: #ffffff;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(107, 68, 35, 0.22);
+    }
+
+    .bag-badge {
+      background: #ffffff;
+      color: var(--wood-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--wood-border);
+      padding: 1.75rem 1rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--wood-tint);
+      color: var(--wood-primary);
+      border: 1px solid var(--wood-border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 7vw, 3.5rem);
+      font-weight: 700;
+      color: var(--wood-dark);
+      line-height: 1.05;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 620px;
+      margin: 0 auto 0.95rem;
+    }
+
+    .closed-box-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--wood-tint);
+      border: 1px solid var(--wood-light);
+      color: var(--wood-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .controls-section {
+      max-width: 1240px;
+      margin: 1.1rem auto 1rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-box {
+      width: 100%;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.72rem 1rem 0.72rem 2.5rem;
+      border: 1px solid var(--wood-border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--wood-primary);
+      background: #ffffff;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--wood-primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--wood-border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill.active {
+      background: var(--wood-primary);
+      border-color: var(--wood-primary);
+      color: #ffffff;
+    }
+
+    .catalog-container {
+      max-width: 1240px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 768px) {
+      .controls-section {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin: 1.75rem auto 1.25rem;
+        padding: 0 1.5rem;
+      }
+      .search-box {
+        max-width: 380px;
+      }
+      .category-pills {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+      .catalog-container {
+        padding: 0 1.5rem;
+      }
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+        gap: 1.5rem;
+      }
+    }
+
+    .wine-card {
+      background: var(--bg-card);
+      border: 1px solid var(--wood-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .wine-img-wrap {
+      position: relative;
+      height: 185px;
+      background: radial-gradient(circle at center, #ffffff 25%, var(--wood-tint) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      border-bottom: 1px solid var(--wood-border);
+    }
+
+    @media (min-width: 768px) {
+      .wine-img-wrap {
+        height: 245px;
+        padding: 1rem;
+      }
+    }
+
+    .wine-img-wrap img {
+      height: 100%;
+      width: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 8px 12px rgba(36, 25, 17, 0.14));
+    }
+
+    .badge-pack {
+      position: absolute;
+      top: 0.45rem;
+      left: 0.45rem;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--wood-border);
+      color: var(--wood-dark);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.18rem 0.45rem;
+      border-radius: 999px;
+      max-width: 92%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-varietal {
+      position: absolute;
+      bottom: 0.45rem;
+      right: 0.45rem;
+      background: var(--wood-primary);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    .wine-body {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .wine-body {
+        padding: 1.15rem;
+      }
+    }
+
+    .wine-winery {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--wood-primary);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wine-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    @media (min-width: 768px) {
+      .wine-name {
+        font-size: 1.4rem;
+      }
+    }
+
+    .wine-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .wine-desc {
+        font-size: 0.84rem;
+        -webkit-line-clamp: 4;
+      }
+    }
+
+    .wine-footer {
+      border-top: 1px dashed var(--wood-border);
+      padding-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 480px) {
+      .wine-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .price-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    @media (min-width: 768px) {
+      .price-value {
+        font-size: 1.2rem;
+      }
+    }
+
+    .btn-add {
+      background: var(--wood-primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.52rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .btn-add {
+        width: auto;
+        padding: 0.58rem 0.85rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    .btn-add:hover {
+      background: var(--wood-dark);
+    }
+
+    .btn-add.sold-out {
+      background: #d6ccc2;
+      color: #6e5c4f;
+      cursor: not-allowed;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 25, 17, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      z-index: 70;
+      box-shadow: -10px 0 35px rgba(36, 25, 17, 0.15);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1rem 1.25rem;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--wood-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .drawer-header h2 {
+      font-size: 1.5rem;
+      color: var(--wood-dark);
+    }
+
+    .btn-close {
+      background: none;
+      border: 1px solid var(--wood-border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      color: var(--wood-dark);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.25rem;
+    }
+
+    .bag-notice {
+      background: var(--wood-tint);
+      border: 1px solid var(--wood-border);
+      color: var(--wood-dark);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .bag-item {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--wood-border);
+      align-items: center;
+    }
+
+    .bag-item img {
+      width: 48px;
+      height: 68px;
+      object-fit: contain;
+      background: var(--bg-soft);
+      border: 1px solid var(--wood-border);
+      border-radius: 8px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .bag-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bag-item-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .bag-item-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--wood-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: var(--bg-soft);
+      border: none;
+      width: 28px;
+      height: 26px;
+      font-weight: 700;
+      color: var(--wood-dark);
+      cursor: pointer;
+    }
+
+    .qty-val {
+      padding: 0 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .bag-item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bag-item-total {
+      font-weight: 700;
+      color: var(--wood-dark);
+      font-size: 0.9rem;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #a35248;
+      font-size: 0.74rem;
+      cursor: pointer;
+      margin-top: 0.25rem;
+      text-decoration: underline;
+    }
+
+    .checkout-form {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--wood-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--wood-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--wood-border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .drawer-footer {
+      padding: 1rem 1.25rem;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--wood-border);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .total-row span:first-child {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .total-row span:last-child {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--wood-primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--wood-dark);
+    }
+
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 94%;
+      max-width: 780px;
+      max-height: 88vh;
+      background: #ffffff;
+      border: 1px solid var(--wood-border);
+      border-radius: var(--radius-lg);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(36, 25, 17, 0.25);
+    }
+
+    .modal-box.open {
+      display: flex;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 0.55rem;
+      border-bottom: 1px solid var(--wood-border);
+      text-align: left;
+    }
+
+    .admin-table th {
+      background: var(--bg-soft);
+      color: var(--wood-dark);
+      font-weight: 700;
+    }
+
+    .admin-input-sm {
+      width: 85px;
+      padding: 0.32rem 0.45rem;
+      border: 1px solid var(--wood-border);
+      border-radius: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--wood-dark);
+      color: #ffffff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 100;
+      transition: transform 0.25s ease;
+      max-width: 92%;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--wood-border);
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    footer .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-emblem">DV</div>
+        <div>
+          <div class="brand-title">DULCE VIÑAS</div>
+          <div class="brand-subtitle">Adega &amp; Vinhos Argentinos</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-admin" onclick="openAdminModal()" aria-label="Painel Administrativo">
+          <span>⚙️</span> <span>Admin</span>
+        </button>
+        <button class="btn-bag" onclick="openBag()" aria-label="Abrir Sacola">
+          <span>🍷 Sacola</span>
+          <span class="bag-badge" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">Seleção de Vinícolas • Catena Zapata • Bressia • El Enemigo • Rutini • Salentein • Cobos</span>
+    <h1>Dulce Viñas</h1>
+    <p>Rótulos argentinos selecionados para a sua adega. Finalize seu pedido na sacola e fale direto no WhatsApp com o nosso gerente de compras e vendas.</p>
+    <div class="closed-box-pill">
+      <span>📦</span>
+      <span>Trabalhamos exclusivamente com venda em caixa fechada</span>
+    </div>
+  </section>
+
+  <section class="controls-section">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Buscar rótulo, vinícola ou uva..." oninput="renderCatalog()">
+    </div>
+
+    <div class="category-pills" id="categoryPills">
+      <button class="pill active" data-cat="Todos" onclick="setCategory('Todos', this)">Todos</button>
+      <button class="pill" data-cat="Malbec" onclick="setCategory('Malbec', this)">Malbec</button>
+      <button class="pill" data-cat="Blend" onclick="setCategory('Blend', this)">Blends</button>
+      <button class="pill" data-cat="Cabernet" onclick="setCategory('Cabernet', this)">Cabernet</button>
+      <button class="pill" data-cat="Outras Tinturas" onclick="setCategory('Outras Tinturas', this)">Pinot, Bonarda &amp; Garnacha</button>
+      <button class="pill" data-cat="Branco" onclick="setCategory('Branco', this)">Brancos</button>
+    </div>
+  </section>
+
+  <main class="catalog-container">
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-brand">Dulce Viñas</div>
+    <p>Venda exclusiva em caixas fechadas • Atendimento direto com o gerente de compras e vendas via WhatsApp.</p>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+  <aside class="bag-drawer" id="bagDrawer">
+    <div class="drawer-header">
+      <h2>Sua Sacola</h2>
+      <button class="btn-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="drawer-body" id="bagBody"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total do Pedido</span>
+        <span id="bagTotal">R$ 0,00</span>
+      </div>
+      <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
+        <span>Finalizar Compra no WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-box" id="adminModal">
+    <div class="drawer-header">
+      <h2>Painel Administrativo — Dulce Viñas</h2>
+      <div style="display:flex; gap:0.4rem; align-items:center;">
+        <button class="btn-admin" id="btnLogout" style="display:none;" onclick="logoutAdmin()">Sair</button>
+        <button class="btn-close" onclick="closeAllModals()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="adminBody"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_WHATSAPP = "5493757600294";
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "vinho2026";
+    const MARKUP_BRL = 100;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createBottleSVG(labelTitle, winery, category = "Malbec") {
+      const safeTitle = escapeHtml(labelTitle);
+      const safeWinery = escapeHtml(winery);
+      const safeCat = escapeHtml(category);
+
+      let glassDark = "#17110e";
+      let glassMid = "#38261d";
+      let glassHighlight = "rgba(255, 245, 232, 0.28)";
+      let foilColor = "#6b4423";
+      let labelBg = "#fbf8f3";
+      let accentColor = "#5e3819";
+
+      if (category === "Branco") {
+        glassDark = "#47542a";
+        glassMid = "#758747";
+        glassHighlight = "rgba(255, 255, 255, 0.36)";
+        foilColor = "#8c6d3f";
+        labelBg = "#fcfaf5";
+        accentColor = "#4a5d3e";
+      } else if (category === "Cabernet") {
+        glassDark = "#190e0c";
+        glassMid = "#3b1d17";
+        foilColor = "#5c2b1e";
+        accentColor = "#5c2b1e";
+      } else if (category === "Blend") {
+        glassDark = "#1a110d";
+        glassMid = "#42291c";
+        foilColor = "#734824";
+        accentColor = "#6b4423";
+      } else if (category === "Outras Tinturas") {
+        glassDark = "#1d1216";
+        glassMid = "#442731";
+        foilColor = "#6e3b4a";
+        accentColor = "#5c2b3a";
+      }
+
+      const cleanTitle = String(labelTitle || "");
+      const line1 = escapeHtml(cleanTitle.slice(0, 18));
+      const line2 = cleanTitle.length > 18 ? escapeHtml(cleanTitle.slice(18, 34)) : "";
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="340" viewBox="0 0 240 340">
+        <defs>
+          <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="${glassDark}"/>
+            <stop offset="22%" stop-color="${glassMid}"/>
+            <stop offset="45%" stop-color="${glassDark}"/>
+            <stop offset="78%" stop-color="${glassMid}"/>
+            <stop offset="100%" stop-color="${glassDark}"/>
+          </linearGradient>
+          <linearGradient id="capsuleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3b2310"/>
+            <stop offset="45%" stop-color="${foilColor}"/>
+            <stop offset="100%" stop-color="#2c190a"/>
+          </linearGradient>
+          <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#a88454"/>
+            <stop offset="50%" stop-color="#e5c89b"/>
+            <stop offset="100%" stop-color="#9a7646"/>
+          </linearGradient>
+          <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(74, 46, 22, 0.28)"/>
+            <stop offset="100%" stop-color="rgba(74, 46, 22, 0)"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="318" rx="56" ry="10" fill="url(#floorGlow)"/>
+        <path d="M105 20 H135 V78 C135 98 166 108 166 138 V298 C166 309 157 316 145 316 H95 C83 316 74 309 74 298 V138 C74 108 105 98 105 78 Z" fill="url(#bottleGrad)"/>
+        <path d="M104 18 H136 V64 H104 Z" rx="3" fill="url(#capsuleGrad)"/>
+        <rect x="102" y="24" width="36" height="4" rx="2" fill="url(#goldTrim)"/>
+        <rect x="102" y="56" width="36" height="3" rx="1.5" fill="url(#goldTrim)"/>
+
+        <rect x="83" y="154" width="74" height="118" rx="5" fill="${labelBg}" stroke="url(#goldTrim)" stroke-width="1.6"/>
+        <rect x="87" y="158" width="66" height="110" rx="3" fill="none" stroke="#dfd0bc" stroke-width="0.9"/>
+
+        <text x="120" y="175" font-family="Georgia, serif" font-size="7.2" font-weight="bold" letter-spacing="1.2" fill="${accentColor}" text-anchor="middle">${escapeHtml(String(winery || "").slice(0, 17).toUpperCase())}</text>
+        <line x1="93" y1="182" x2="147" y2="182" stroke="url(#goldTrim)" stroke-width="1.2"/>
+
+        <text x="120" y="201" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#241911" text-anchor="middle">${line1}</text>
+        ${line2 ? `<text x="120" y="214" font-family="Georgia, serif" font-size="9.5" font-weight="bold" fill="#241911" text-anchor="middle">${line2}</text>` : ""}
+
+        <text x="120" y="233" font-family="sans-serif" font-size="7" font-weight="600" letter-spacing="0.8" fill="#6e5c4f" text-anchor="middle">${safeCat.toUpperCase()}</text>
+        <text x="120" y="245" font-family="sans-serif" font-size="6.8" fill="#857162" text-anchor="middle">ARGENTINA • CAIXA FECHADA</text>
+
+        <line x1="96" y1="254" x2="144" y2="254" stroke="url(#goldTrim)" stroke-width="1"/>
+        <text x="120" y="264" font-family="Georgia, serif" font-style="italic" font-size="7.2" fill="${accentColor}" text-anchor="middle">Dulce Viñas</text>
+
+        <path d="M88 126 C88 108 106 98 106 82" stroke="${glassHighlight}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <line x1="154" y1="142" x2="154" y2="294" stroke="${glassHighlight}" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Preços baseados na coluna Reais da caixa + R$ 100,00 (sem exibir o acréscimo)
+    const INITIAL_WINES = [
+      {
+        id: 101,
+        winery: "Catena Zapata",
+        name: "Nicola Catena Bonarda 4x750ml",
+        category: "Outras Tinturas",
+        pack: "Caixa fechada • 4x750ml",
+        desc: "Edição de parcela especial da Catena Zapata, vendida exclusivamente em caixa fechada.",
+        price: 562.18,
+        available: true,
+        image: ""
+      },
+      {
+        id: 102,
+        winery: "Catena Zapata",
+        name: "Dv Catena Malbec 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Clássico Malbec argentino de altitude com estrutura equilibrada e venda em caixa fechada.",
+        price: 374.75,
+        available: true,
+        image: ""
+      },
+      {
+        id: 103,
+        winery: "Catena Zapata",
+        name: "Dv Catena Pinot Noir 6x750ml",
+        category: "Outras Tinturas",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Pinot Noir expressivo de vinhedos de altura, comercializado em caixa fechada.",
+        price: 375.14,
+        available: true,
+        image: ""
+      },
+      {
+        id: 104,
+        winery: "Catena Zapata",
+        name: "Angelica Zapata Merlot 4x750ml",
+        category: "Outras Tinturas",
+        pack: "Caixa fechada • 4x750ml",
+        desc: "Merlot de perfil elegante e macio, disponível apenas em caixa fechada.",
+        price: 336.40,
+        available: true,
+        image: ""
+      },
+      {
+        id: 105,
+        winery: "Catena Zapata",
+        name: "Dv Catena Garnacha Apelaciones Lunlunta 4x750ml",
+        category: "Outras Tinturas",
+        pack: "Caixa fechada • 4x750ml",
+        desc: "Garnacha de Lunlunta com caráter aromático marcante, venda exclusiva em caixa fechada.",
+        price: 279.16,
+        available: true,
+        image: ""
+      },
+      {
+        id: 106,
+        winery: "Catena Zapata",
+        name: "Dv Catena L'Exploratore Malbec Cafayate Salta 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Malbec de Cafayate com identidade de terroir de altitude, em caixa fechada.",
+        price: 371.50,
+        available: true,
+        image: ""
+      },
+      {
+        id: 107,
+        winery: "Bressia",
+        name: "Bressia Profundo Red Blend 6x750ml",
+        category: "Blend",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Corte tinto encorpado e complexo da Bressia, vendido em caixa fechada.",
+        price: 568.01,
+        available: true,
+        image: ""
+      },
+      {
+        id: 108,
+        winery: "Bressia",
+        name: "Monteagrelo Malbec 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Malbec da linha Monteagrelo com fruta definida e bom volume, em caixa fechada.",
+        price: 408.31,
+        available: true,
+        image: ""
+      },
+      {
+        id: 109,
+        winery: "Bressia",
+        name: "Monteagrelo Cabernet Franc 6x750ml",
+        category: "Cabernet",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Cabernet Franc da Bressia com notas de especiarias e frescor, em caixa fechada.",
+        price: 408.31,
+        available: true,
+        image: ""
+      },
+      {
+        id: 110,
+        winery: "Bressia",
+        name: "Monteagrelo Cabernet Sauvignon 6x750ml",
+        category: "Cabernet",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Cabernet Sauvignon estruturado da linha Monteagrelo, venda em caixa fechada.",
+        price: 408.31,
+        available: true,
+        image: ""
+      },
+      {
+        id: 111,
+        winery: "Aleanna",
+        name: "El Enemigo Malbec 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Malbec intenso da Aleanna, comercializado exclusivamente em caixa fechada.",
+        price: 362.38,
+        available: true,
+        image: ""
+      },
+      {
+        id: 112,
+        winery: "Aleanna",
+        name: "El Enemigo Bonarda 6x750ml",
+        category: "Outras Tinturas",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Bonarda de personalidade vibrante da Aleanna, disponível em caixa fechada.",
+        price: 382.38,
+        available: true,
+        image: ""
+      },
+      {
+        id: 113,
+        winery: "Aleanna",
+        name: "El Enemigo Cabernet Franc 6x750ml",
+        category: "Cabernet",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Cabernet Franc emblemático da Aleanna, venda exclusiva em caixa fechada.",
+        price: 382.38,
+        available: true,
+        image: ""
+      },
+      {
+        id: 114,
+        winery: "Aleanna",
+        name: "El Enemigo Chardonnay 6x750ml",
+        category: "Branco",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Chardonnay branco encorpado e fresco da Aleanna, em caixa fechada.",
+        price: 382.38,
+        available: true,
+        image: ""
+      },
+      {
+        id: 115,
+        winery: "Rutini",
+        name: "Rutini Colección Malbec 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Malbec da linha Colección da Rutini, vendido em caixa fechada.",
+        price: 509.15,
+        available: true,
+        image: ""
+      },
+      {
+        id: 116,
+        winery: "Rutini",
+        name: "Trumpeter Reserva Malbec 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Trumpeter Reserva Malbec com perfil clássico argentino, em caixa fechada.",
+        price: 280.88,
+        available: true,
+        image: ""
+      },
+      {
+        id: 117,
+        winery: "Salentein",
+        name: "Salentein Numina Malbec 6x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Numina Malbec do Vale de Uco, comercializado em caixa fechada.",
+        price: 334.17,
+        available: true,
+        image: ""
+      },
+      {
+        id: 118,
+        winery: "Salentein",
+        name: "Salentein Numina Cabernet Sauvignon 6x750ml",
+        category: "Cabernet",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Numina Cabernet Sauvignon da Salentein, venda exclusiva em caixa fechada.",
+        price: 329.54,
+        available: true,
+        image: ""
+      },
+      {
+        id: 119,
+        winery: "Cobos",
+        name: "Hobbs Malbec 3x750ml",
+        category: "Malbec",
+        pack: "Caixa fechada • 3x750ml",
+        desc: "Rótulo de alta expressão da Cobos, disponível exclusivamente em caixa fechada.",
+        price: 1140.42,
+        available: true,
+        image: ""
+      },
+      {
+        id: 120,
+        winery: "Cobos",
+        name: "Vinculum Chardonnay 6x750ml",
+        category: "Branco",
+        pack: "Caixa fechada • 6x750ml",
+        desc: "Chardonnay Vinculum da Cobos, comercializado apenas em caixa fechada.",
+        price: 887.85,
+        available: true,
+        image: ""
+      }
+    ];
+
+    let wines = JSON.parse(localStorage.getItem("dulce_vinas_wines_v4")) || INITIAL_WINES;
+    let whatsappNumber = localStorage.getItem("dulce_vinas_whatsapp") || DEFAULT_WHATSAPP;
+    let bag = JSON.parse(localStorage.getItem("dulce_vinas_bag_v4")) || [];
+    let selectedCategory = "Todos";
+    let isAdminLoggedIn = false;
+    let pendingUploadDataUrl = "";
+
+    function saveState() {
+      localStorage.setItem("dulce_vinas_wines_v4", JSON.stringify(wines));
+      localStorage.setItem("dulce_vinas_whatsapp", whatsappNumber);
+      localStorage.setItem("dulce_vinas_bag_v4", JSON.stringify(bag));
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog();
+    }
+
+    function getWineImageSrc(w) {
+      if (w.image && typeof w.image === "string" && w.image.trim() !== "") {
+        return w.image.trim();
+      }
+      return createBottleSVG(w.name, w.winery, w.category);
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("productGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      const filtered = wines.filter(w => {
+        const matchCat = selectedCategory === "Todos" || w.category === selectedCategory;
+        const matchQuery = !query ||
+          w.name.toLowerCase().includes(query) ||
+          w.winery.toLowerCase().includes(query) ||
+          w.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--text-muted);">Nenhum vinho encontrado para esse filtro.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const fallbackImg = createBottleSVG(w.name, w.winery, w.category);
+        const imgSrc = getWineImageSrc(w);
+        const isAvailable = w.available !== false;
+
+        return `
+          <article class="wine-card">
+            <div class="wine-img-wrap">
+              <span class="badge-pack">${escapeHtml(w.pack)}</span>
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(w.name)}" loading="eager" onerror="this.onerror=null; this.src='${escapeHtml(fallbackImg)}';">
+              <span class="badge-varietal">${escapeHtml(w.category)}</span>
+            </div>
+            <div class="wine-body">
+              <div class="wine-winery">${escapeHtml(w.winery)}</div>
+              <h3 class="wine-name">${escapeHtml(w.name)}</h3>
+              <p class="wine-desc">${escapeHtml(w.desc)}</p>
+              <div class="wine-footer">
+                <div class="price-block">
+                  <span class="price-label">Caixa fechada</span>
+                  <span class="price-value">${formatBRL(w.price)}</span>
+                </div>
+                <button class="btn-add ${isAvailable ? '' : 'sold-out'}"
+                  ${isAvailable ? `onclick="addToBag(${w.id})"` : 'disabled'}>
+                  ${isAvailable ? '+ Caixa' : 'Indisponível'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function sanitizeBag() {
+      bag = bag.filter(item => {
+        const w = wines.find(x => x.id === item.id);
+        return w && w.available !== false && item.qty > 0;
+      });
+    }
+
+    function updateBagBadge() {
+      sanitizeBag();
+      const count = bag.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("bagCount").textContent = count;
+    }
+
+    function addToBag(id) {
+      const wine = wines.find(w => w.id === id);
+      if (!wine || wine.available === false) return;
+
+      const existing = bag.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ id: wine.id, qty: 1 });
+      }
+
+      saveState();
+      updateBagBadge();
+      showToast(`1 caixa fechada de ${wine.name} adicionada!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = bag.find(i => i.id === id);
+      if (!item) return;
+
+      const next = item.qty + delta;
+      if (next <= 0) {
+        bag = bag.filter(i => i.id !== id);
+      } else {
+        item.qty = next;
+      }
+
+      saveState();
+      updateBagBadge();
+      renderBag();
+    }
+
+    function removeFromBag(id) {
+      bag = bag.filter(i => i.id !== id);
+      saveState();
+      updateBagBadge();
+      renderBag();
+    }
+
+    function renderBag() {
+      sanitizeBag();
+      saveState();
+      const body = document.getElementById("bagBody");
+      const totalEl = document.getElementById("bagTotal");
+
+      if (bag.length === 0) {
+        body.innerHTML = `
+          <div style="text-align:center; padding: 2.5rem 1rem; color: var(--text-muted);">
+            <p style="font-size: 1.05rem; font-weight: 600; color: var(--wood-dark); margin-bottom: 0.4rem;">Sua sacola está vazia</p>
+            <p style="font-size: 0.85rem;">Venda exclusiva em caixas fechadas. Escolha os rótulos no catálogo e finalize direto no WhatsApp com o gerente de compras e vendas.</p>
+          </div>
+        `;
+        totalEl.textContent = formatBRL(0);
+        return;
+      }
+
+      let grandTotal = 0;
+      const itemsHtml = bag.map(item => {
+        const w = wines.find(x => x.id === item.id);
+        if (!w) return "";
+        const sub = w.price * item.qty;
+        grandTotal += sub;
+        const fallbackImg = createBottleSVG(w.name, w.winery, w.category);
+        const imgSrc = getWineImageSrc(w);
+
+        return `
+          <div class="bag-item">
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(w.name)}" onerror="this.onerror=null; this.src='${escapeHtml(fallbackImg)}';">
+            <div class="bag-item-info">
+              <div class="bag-item-title">${escapeHtml(w.name)}</div>
+              <div class="bag-item-sub">${escapeHtml(w.pack)} • ${formatBRL(w.price)}/cx</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${w.id}, -1)">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${w.id}, 1)">+</button>
+              </div>
+            </div>
+            <div class="bag-item-right">
+              <div class="bag-item-total">${formatBRL(sub)}</div>
+              <button class="btn-remove" onclick="removeFromBag(${w.id})">Remover</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `
+        <div class="bag-notice">📦 Venda exclusiva em caixa fechada • Finalização com o gerente de compras e vendas no WhatsApp</div>
+        ${itemsHtml}
+        <div class="checkout-form">
+          <div class="form-group">
+            <label for="custName">Seu Nome Completo *</label>
+            <input type="text" id="custName" placeholder="Ex: João Silva" required>
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Endereço de Entrega (Opcional)</label>
+            <input type="text" id="custAddress" placeholder="Rua, número, bairro, cidade">
+          </div>
+        </div>
+      `;
+
+      totalEl.textContent = formatBRL(grandTotal);
+    }
+
+    function openBag() {
+      renderBag();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("bagDrawer").classList.add("open");
+    }
+
+    function closeAllModals() {
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("bagDrawer").classList.remove("open");
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function checkoutWhatsApp() {
+      sanitizeBag();
+      if (bag.length === 0) {
+        showToast("Adicione pelo menos uma caixa fechada à sacola.");
+        return;
+      }
+
+      const nameInput = document.getElementById("custName");
+      const addrInput = document.getElementById("custAddress");
+      const customerName = nameInput ? nameInput.value.trim() : "";
+      const customerAddr = addrInput ? addrInput.value.trim() : "";
+
+      if (!customerName) {
+        showToast("Por favor, informe seu nome para continuar.");
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      let total = 0;
+      const lines = bag.map(item => {
+        const w = wines.find(x => x.id === item.id);
+        const sub = w.price * item.qty;
+        total += sub;
+        return `• ${item.qty}x Caixa Fechada — *${w.name}* (${w.winery}) — ${formatBRL(sub)}`;
+      });
+
+      let msg = `Olá, *Dulce Viñas*! Gostaria de falar com o *Gerente de Compras e Vendas* para finalizar meu pedido (venda exclusiva em caixa fechada):\n\n`;
+      msg += `*Cliente:* ${customerName}\n`;
+      if (customerAddr) {
+        msg += `*Endereço:* ${customerAddr}\n`;
+      }
+      msg += `\n*Caixas Selecionadas:*\n${lines.join("\n")}\n\n`;
+      msg += `*Total Estimado:* ${formatBRL(total)}\n\n`;
+      msg += `Aguardo retorno para confirmar o pedido e combinar o pagamento.`;
+
+      const cleanPhone = (whatsappNumber || DEFAULT_WHATSAPP).replace(/\D/g, "") || DEFAULT_WHATSAPP;
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openAdminModal() {
+      pendingUploadDataUrl = "";
+      renderAdminBody();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      pendingUploadDataUrl = "";
+      renderAdminBody();
+      showToast("Sessão encerrada.");
+    }
+
+    function handleAdminLoginKey(e) {
+      if (e.key === "Enter") {
+        loginAdmin();
+      }
+    }
+
+    function handleImageFileSelect(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        pendingUploadDataUrl = typeof evt.target.result === "string" ? evt.target.result : "";
+        const preview = document.getElementById("uploadPreviewText");
+        if (preview) {
+          preview.textContent = pendingUploadDataUrl ? `Imagem carregada: ${file.name}` : "";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAdminBody() {
+      const body = document.getElementById("adminBody");
+      const logoutBtn = document.getElementById("btnLogout");
+
+      if (!isAdminLoggedIn) {
+        if (logoutBtn) logoutBtn.style.display = "none";
+        body.innerHTML = `
+          <div style="max-width: 360px; margin: 0.75rem auto;">
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">Acesso restrito para gerenciamento do catálogo Dulce Viñas.</p>
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+              <label>Usuário</label>
+              <input type="text" id="admUser" placeholder="admin" onkeydown="handleAdminLoginKey(event)">
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label>Senha</label>
+              <input type="password" id="admPass" placeholder="••••••••" onkeydown="handleAdminLoginKey(event)">
+            </div>
+            <button class="btn-whatsapp" onclick="loginAdmin()">Entrar no Painel</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (logoutBtn) logoutBtn.style.display = "inline-flex";
+
+      body.innerHTML = `
+        <h3 style="font-size: 1.2rem; color: var(--wood-dark); margin-bottom: 0.6rem;">WhatsApp do Gerente de Compras e Vendas</h3>
+        <div style="display:flex; gap:0.5rem; margin-bottom: 1.25rem; flex-wrap:wrap;">
+          <input type="text" id="admWhatsapp" value="${escapeHtml(whatsappNumber)}" style="padding:0.5rem 0.75rem; border:1px solid var(--wood-border); border-radius:8px; flex:1; min-width:180px;">
+          <button class="btn-add" onclick="saveWhatsapp()">Salvar</button>
+        </div>
+
+        <h3 style="font-size: 1.2rem; color: var(--wood-dark); margin-bottom: 0.6rem;">Novo Vinho (+ R$ 100,00 automático sobre o valor da caixa)</h3>
+        <div class="admin-grid">
+          <div class="form-group"><label>Vinícola</label><input type="text" id="newWinery" placeholder="Ex: Catena Zapata"></div>
+          <div class="form-group"><label>Nome do Vinho</label><input type="text" id="newName" placeholder="Ex: Dv Catena Malbec 6x750ml"></div>
+          <div class="form-group"><label>Categoria</label><input type="text" id="newCat" value="Malbec"></div>
+          <div class="form-group"><label>Caixa Fechada</label><input type="text" id="newPack" value="Caixa fechada • 6x750ml"></div>
+          <div class="form-group"><label>Preço da Caixa na Tabela (R$)</label><input type="number" step="0.01" id="newPrice" placeholder="274.75"></div>
+          <div class="form-group"><label>URL da Imagem Recortada (Opcional)</label><input type="text" id="newImg" placeholder="https://..."></div>
+          <div class="form-group"><label>Enviar Foto Recortada (Opcional)</label><input type="file" id="newImgFile" accept="image/*" onchange="handleImageFileSelect(this)"></div>
+          <div class="form-group"><label>Descrição</label><input type="text" id="newDesc" placeholder="Venda exclusiva em caixa fechada..."></div>
+        </div>
+        <p id="uploadPreviewText" style="font-size:0.78rem; color:var(--wood-primary); margin-bottom:0.65rem;"></p>
+        <button class="btn-add" onclick="addNewWine()">Cadastrar Vinho</button>
+
+        <h3 style="font-size: 1.2rem; color: var(--wood-dark); margin-top: 1.5rem;">Catálogo Atual</h3>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Vinho</th>
+                <th>Preço Caixa (R$)</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${wines.map(w => `
+                <tr>
+                  <td><strong>${escapeHtml(w.name)}</strong><br><small style="color:var(--text-muted)">${escapeHtml(w.winery)}</small></td>
+                  <td><input type="number" step="0.01" class="admin-input-sm" value="${escapeHtml(w.price)}" onchange="updateWinePrice(${w.id}, this.value)"></td>
+                  <td>
+                    <select onchange="toggleWineStatus(${w.id}, this.value)" style="padding:0.3rem; border:1px solid var(--wood-border); border-radius:6px;">
+                      <option value="true" ${w.available !== false ? 'selected' : ''}>Disponível</option>
+                      <option value="false" ${w.available === false ? 'selected' : ''}>Indisponível</option>
+                    </select>
+                  </td>
+                  <td><button class="btn-remove" onclick="deleteWine(${w.id})">Excluir</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function loginAdmin() {
+      const u = document.getElementById("admUser").value.trim();
+      const p = document.getElementById("admPass").value.trim();
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        renderAdminBody();
+        showToast("Bem-vindo ao painel Dulce Viñas!");
+      } else {
+        showToast("Usuário ou senha incorretos.");
+      }
+    }
+
+    function saveWhatsapp() {
+      const val = document.getElementById("admWhatsapp").value.replace(/\D/g, "");
+      if (val) {
+        whatsappNumber = val;
+        saveState();
+        showToast("WhatsApp do gerente atualizado!");
+      }
+    }
+
+    function addNewWine() {
+      const winery = document.getElementById("newWinery").value.trim();
+      const name = document.getElementById("newName").value.trim();
+      const category = document.getElementById("newCat").value.trim() || "Malbec";
+      const pack = document.getElementById("newPack").value.trim() || "Caixa fechada • 6x750ml";
+      const basePrice = parseFloat(document.getElementById("newPrice").value);
+      const urlImg = document.getElementById("newImg").value.trim();
+      const image = pendingUploadDataUrl || urlImg;
+      const desc = document.getElementById("newDesc").value.trim() || "Vinho argentino comercializado exclusivamente em caixa fechada.";
+
+      if (!winery || !name || isNaN(basePrice)) {
+        showToast("Preencha vinícola, nome e preço da caixa.");
+        return;
+      }
+
+      const finalPrice = Number((basePrice + MARKUP_BRL).toFixed(2));
+      wines.unshift({
+        id: Date.now(),
+        winery,
+        name,
+        category,
+        pack,
+        desc,
+        price: finalPrice,
+        available: true,
+        image
+      });
+
+      pendingUploadDataUrl = "";
+      saveState();
+      renderCatalog();
+      renderAdminBody();
+      showToast("Vinho cadastrado com sucesso!");
+    }
+
+    function updateWinePrice(id, val) {
+      const w = wines.find(x => x.id === id);
+      if (!w) return;
+      const parsed = parseFloat(val);
+      w.price = isNaN(parsed) ? 0 : Number(parsed.toFixed(2));
+      saveState();
+      renderCatalog();
+      renderBag();
+      showToast("Preço atualizado!");
+    }
+
+    function toggleWineStatus(id, val) {
+      const w = wines.find(x => x.id === id);
+      if (!w) return;
+      w.available = (val === "true");
+      saveState();
+      updateBagBadge();
+      renderCatalog();
+      showToast("Status atualizado!");
+    }
+
+    function deleteWine(id) {
+      wines = wines.filter(x => x.id !== id);
+      bag = bag.filter(x => x.id !== id);
+      saveState();
+      updateBagBadge();
+      renderCatalog();
+      renderAdminBody();
+      showToast("Rótulo removido.");
+    }
+
+    renderCatalog();
+    updateBagBadge();
+  </script>
+</body>
+</html>
